@@ -1,0 +1,28 @@
+{
+  "name": "statesync-web",
+  "private": true,
+  "version": "1.0.0",
+  "description": "StateSync Web: websites that resume themselves",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm start -w server",
+    "demo": "npm run build && node server/scripts/demo.js",
+    "test": "npm test -w client && npm test -w server",
+    "e2e": "node e2e/scenarios.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "playwright": "1.63.0"
+  },
+  "overrides": {
+    "ws": "^8.23.1"
+  }
+}
